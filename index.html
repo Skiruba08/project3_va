@@ -4,32 +4,42 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Global Grain Distribution Explorer</title>
-<link rel="stylesheet" href="style.v4.css?v=20251010a">
+  <meta name="description" content="Interactive KPIs and trends for global grain production, demand, and supply gap by region and year." />
+  <link rel="stylesheet" href="style.v4.css?v=20251110a" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 </head>
 <body>
+  <noscript>This dashboard requires JavaScript.</noscript>
+
   <header class="container">
     <h1>🌾 Global Grain Distribution Explorer</h1>
     <p class="subtitle">Interactive KPIs and trends by region and year</p>
   </header>
 
-  <section class="container filters">
+  <!-- Filters -->
+  <section class="container filters" aria-label="Filters">
     <div class="filter">
       <label for="regionSelect">Region</label>
-      <select id="regionSelect"></select>
+      <select id="regionSelect" aria-label="Select Region"></select>
     </div>
     <div class="filter">
       <label for="subRegionSelect">Sub-Region</label>
-      <select id="subRegionSelect"></select>
+      <select id="subRegionSelect" aria-label="Select Sub-Region"></select>
     </div>
     <div class="filter">
       <label for="yearSelect">Year</label>
-      <select id="yearSelect"></select>
+      <select id="yearSelect" aria-label="Select Year"></select>
     </div>
   </section>
 
-  <section class="container kpis">
+  <!-- Narrative -->
+  <section class="container narrative" aria-labelledby="insightHeading">
+    <h3 id="insightHeading">Key Insight</h3>
+    <p id="insightText" class="muted" role="status" aria-live="polite">Loading…</p>
+  </section>
+
+  <!-- KPIs -->
+  <section class="container kpis" aria-label="Key Performance Indicators">
     <div class="kpi" id="kpi-production">
       <div class="kpi-label">Production (MMT)</div>
       <div class="kpi-value" id="kpiProductionValue">—</div>
@@ -48,7 +58,8 @@
     </div>
   </section>
 
-  <section class="container charts">
+  <!-- Charts -->
+  <section class="container charts" aria-label="Charts">
     <div class="chart-card">
       <h3>Production vs. Demand over Time</h3>
       <div id="trendChart"></div>
@@ -59,13 +70,15 @@
     </div>
   </section>
 
+  <!-- Footer -->
   <footer class="container footer">
     <p>
-      Data: Grain demand & production (MMT). Dashboard by Sherin Kiruba •
+      Data: Grain demand &amp; production (MMT). Dashboard by Sherin Kiruba •
       <a id="repoLink" href="#" target="_blank" rel="noopener">GitHub Repo</a>
     </p>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- App script -->
+  <script defer src="script.js?cb=5"></script>
 </body>
 </html>
